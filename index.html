@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>assi-7</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <!-- start fons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+        rel="stylesheet">
+    <!-- end fonts -->
+
+    <!-- start font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- end font awesome -->
+
+    <!-- start links of css -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- end links of css -->
+</head>
+
+<body>
+    <div class="container ">
+        <div class="row ">
+            <header class="d-flex align-items-center justify-content-center py-4  mt-4 ">
+                <h1 class=" position-relative">Bookmarker
+                    <div class="header-bg position-absolute"></div>
+                </h1>
+            </header>
+
+            <main class="container">
+                <div class="row my-4 py-4 for-border gap-4 d-flex flex-column align-items-center">
+                    <h2 class="text-center">
+                        <i class="fa-solid fa-bookmark"></i> Bookmark your favorite sites
+                        <i class="fa-solid fa-bookmark"></i>
+                    </h2>
+
+                    <div class="mb-1 px-3 ">
+                        <label for="bookmarkName" class="form-label">
+                            <i class="fa-solid fa-book-bookmark me-2"></i>
+                            Site Name
+                        </label>
+                        <input oninput="validateForm(this)" type="text" id="bookmarkName" placeholder="Bookmark Name"
+                            class="form-control py-2">
+                    </div>
+                    <div class="mb-1 px-3 ">
+                        <label for="websiteUrl" class="form-label">
+                            <i class="fa-solid fa-link me-2"></i>
+                            Site URL
+                        </label>
+                        <input oninput="validateForm(this)" type="text" id="websiteUrl" placeholder="Website URL"
+                            class="form-control py-2">
+                    </div>
+                    <button onclick="addWebsite()" type="button"
+                        class="btn text-center col-2 text-white">Submit</button>
+                </div>
+                <div>
+                    <table class="table text-center">
+                        <thead>
+                            <tr class="">
+                                <th class="text-capitalize">index</th>
+                                <th class="text-capitalize">Website Name</th>
+                                <th class="text-capitalize">Visit</th>
+                                <th class="text-capitalize">Delete</th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelData">
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="validationModal"
+                    class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-dark bg-opacity-50 d-none"
+                    style="z-index: 9999;">
+                    <div class="bg-white p-4 rounded shadow w-75 " style="max-width: 500px;">
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-2">
+                            <div class="circles d-flex">
+                                <span class="rounded-circle me-2"></span>
+                                <span class="rounded-circle me-2"></span>
+                                <span class="rounded-circle me-2"></span>
+                            </div>
+                            <button class="btn-close" onclick="closealert()"></button>
+                        </div>
+                        <p class="fw-semibold fs-5 p-2">Site Name or URL is not valid,Please follow the rules below:</p>
+                        <ul class="list-unstyled ">
+                            <li class="mb-3 fs-5"><i class="fa-solid fa-circle-right text-danger me-2"></i> Site name
+                                must contain
+                                at least 3 letters</li>
+                            <li class="mb-3 fs-5"><i class="fa-solid fa-circle-left text-danger me-2"></i> Site
+                                URL must be a valid
+                                one</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <script src="./js/bootstrap.bundle.js"></script>
+    <script src="./js/style.js"></script>
+</body>
+
+</html>
